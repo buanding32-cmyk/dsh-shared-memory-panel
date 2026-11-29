@@ -1,0 +1,45 @@
+name: Publish preview 0.2.0-preview.1
+
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/publish-preview-0.2.0-preview.1.yml]
+
+permissions:
+  contents: write
+
+concurrency: publish-preview-0.2.0-preview.1
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: github.repository == 'buanding32-cmyk/dsh-shared-memory-panel'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: b045b51ead942dbd1ffa6e0eeae3273502d34a7a
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: node --test
+      - run: npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP"
+      - name: Publish prerelease with the DSH installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_COMMIT: b045b51ead942dbd1ffa6e0eeae3273502d34a7a
+          RELEASE_NOTES: |
+            首个公开预览版，包含 Codex 与 DSH 双人聊天、交接回执、单任务关系和成果查看。
+
+            下载 `.tgz` 后，可按仓库 README 安装到 DSH 侧栏，或解压后运行 `node serve.mjs` 体验浏览器演示。
+
+            已验证 Windows Edge 窄栏和隔离 DSH Web 配置的安装、升级、回退及移除。实际桌面窗口和其他平台的界面验收仍在进行中。
+        run: |
+          cd "$RUNNER_TEMP"
+          asset=dsh-shared-memory-panel-0.2.0-preview.1.tgz
+          sha256sum "$asset" > SHA256SUMS.txt
+          gh release create v0.2.0-preview.1 "$asset" SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --target "$SOURCE_COMMIT" \
+            --prerelease --title '协作看板 0.2.0-preview.1' --notes "$RELEASE_NOTES"
