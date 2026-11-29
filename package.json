@@ -1,0 +1,66 @@
+{
+  "name": "dsh-shared-memory-panel",
+  "version": "0.2.0-preview.1",
+  "description": "Local, read-only Codex and DSH collaboration dashboard and Better Sidebar tab.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./host.js",
+  "exports": {
+    ".": "./host.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.1-rc.2 <0.3.0"
+  },
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "node --test"
+  },
+  "files": [
+    "host.js",
+    "client.js",
+    "cordis.patch.yml",
+    "serve.mjs",
+    "server.mjs",
+    "collaboration.mjs",
+    "web",
+    "demo",
+    "CHANGELOG.md",
+    "docs/chat-demo.png",
+    "docs/task-demo.png",
+    "docs/verification.md"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "codex",
+    "collaboration",
+    "sidebar"
+  ],
+  "peerDependencies": {
+    "dsh-better-sidebar": "^0.28.0",
+    "react": "^18.2.0"
+  },
+  "peerDependenciesMeta": {
+    "dsh-better-sidebar": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "dsh-better-sidebar"
+      ]
+    },
+    "manifestVersion": 1
+  }
+}

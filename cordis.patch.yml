@@ -1,0 +1,3 @@
+- insert:
+    - id: shared-memory-panel
+      name: dsh-shared-memory-panel

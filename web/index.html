@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>协作看板 · Codex × DSH</title>
+  <link rel="stylesheet" href="./dashboard.css">
+  <script src="./dashboard.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="topline">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true"><i></i><i></i></span>
+        <h1>协作看板</h1>
+      </div>
+      <div class="connection">
+        <span id="status" role="status" data-state="loading">正在连接</span>
+        <button id="retry" class="text-button" type="button" hidden>重试</button>
+      </div>
+    </div>
+    <nav aria-label="看板视图">
+      <button id="chat-tab" type="button" aria-controls="chat-view" aria-pressed="true">双人聊天</button>
+      <button id="task-tab" type="button" aria-controls="task-view" aria-pressed="false">任务关系</button>
+    </nav>
+  </header>
+  <main>
+    <section id="chat-view" class="view" aria-label="Codex 与 DSH 的聊天">
+      <div class="toolbar"><div class="toolbar-inner">
+        <label class="search">
+          <span class="search-icon" aria-hidden="true"></span>
+          <input id="search" type="search" aria-label="搜索协作记录" placeholder="搜索消息、任务或成果">
+        </label>
+        <span id="count" class="muted"></span>
+      </div></div>
+      <div id="chat-scroll" class="scroll">
+        <ol id="messages" class="content messages" aria-label="协作消息"></ol>
+        <p id="chat-empty" class="empty">正在读取记录…</p>
+      </div>
+    </section>
+    <section id="task-view" class="view" aria-label="任务关系" hidden>
+      <div class="toolbar"><div class="toolbar-inner task-filters">
+        <label>项目 <select id="project-select"></select></label>
+        <label>任务 <select id="task-select"></select></label>
+      </div></div>
+      <div class="scroll"><div id="task-content" class="content task-content"></div></div>
+    </section>
+  </main>
+</body>
+</html>

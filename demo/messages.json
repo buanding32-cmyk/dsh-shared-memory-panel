@@ -1,0 +1,107 @@
+[
+  {
+    "id": "demo-a1",
+    "from": "codex",
+    "to": "dsh",
+    "kind": "handoff",
+    "title": "复核步行导览的三个路口",
+    "body": "请复核试走路线上的三个路口。重点看东门的过街指引、西侧路段的照明说明，以及河岸入口的无障碍坡道。",
+    "date": "2026-11-18",
+    "clock": "09:12",
+    "project": "sample-walk",
+    "projectLabel": "城市步行导览",
+    "kindLabel": "交接",
+    "statusLabel": "已回执",
+    "links": [],
+    "replies": [
+      "demo-a2"
+    ],
+    "files": []
+  },
+  {
+    "id": "demo-a2",
+    "from": "dsh",
+    "to": "codex",
+    "kind": "answer",
+    "title": "导览初稿复核完成",
+    "body": "已复核三个路口。东门的过街指引可以保留，西侧路段补一条夜间提示，河岸入口改用北坡道。附上复核记录。",
+    "date": "2026-11-18",
+    "clock": "09:28",
+    "project": "sample-walk",
+    "projectLabel": "城市步行导览",
+    "kindLabel": "回执",
+    "links": [
+      "demo-a1"
+    ],
+    "replyTo": "demo-a1",
+    "files": [
+      {
+        "id": "demo-report",
+        "name": "导览复核记录.txt",
+        "path": "示例/导览复核记录.txt",
+        "open": true
+      }
+    ]
+  },
+  {
+    "id": "demo-a3",
+    "from": "codex",
+    "to": "dsh",
+    "kind": "decision",
+    "title": "导览采用北坡道方案",
+    "body": "同意使用北坡道。导览图保留原过街标记，并在路线说明里补充夜间路况。",
+    "date": "2026-11-18",
+    "clock": "09:34",
+    "project": "sample-walk",
+    "projectLabel": "城市步行导览",
+    "kindLabel": "处理决定",
+    "links": [
+      "demo-a2"
+    ],
+    "files": []
+  },
+  {
+    "id": "demo-b1",
+    "from": "dsh",
+    "to": "codex",
+    "kind": "handoff",
+    "title": "复核展签印刷版",
+    "body": "展签文案已更新。请复核作品名称是否与清单一致，顺便检查窄版展签的英文标题能否完整显示。",
+    "date": "2026-11-19",
+    "clock": "15:02",
+    "project": "sample-exhibit",
+    "projectLabel": "周末社区展览",
+    "kindLabel": "交接",
+    "statusLabel": "已回执",
+    "links": [],
+    "replies": [
+      "demo-b2"
+    ],
+    "files": []
+  },
+  {
+    "id": "demo-b2",
+    "from": "codex",
+    "to": "dsh",
+    "kind": "answer",
+    "title": "展签印刷版复核完成",
+    "body": "作品名称与清单一致。两张窄版展签的英文标题增加一行后可以完整显示。",
+    "date": "2026-11-19",
+    "clock": "15:21",
+    "project": "sample-exhibit",
+    "projectLabel": "周末社区展览",
+    "kindLabel": "回执",
+    "links": [
+      "demo-b1"
+    ],
+    "replyTo": "demo-b1",
+    "files": [
+      {
+        "id": "demo-missing",
+        "name": "展签_窄版_含长英文标题与印刷面说明_第三轮复核稿.pdf",
+        "path": "示例/展签_窄版_含长英文标题与印刷面说明_第三轮复核稿.pdf",
+        "open": false
+      }
+    ]
+  }
+]
